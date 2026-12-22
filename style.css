@@ -1,17 +1,18 @@
 /* Padrões */
 :root{
-    --cor-perigo: #ff0000;
-    --cor-sucesso: #00ff00;
-    --cor-destaque: #ffff00;
-    --cor-destaque2: #e5a33d;
-    --cor-fundo: #1a1a1a;
-    --cor-fundo2: #fdfdfd;
-    --cor-texto: #e0e0e0;
+    --cor-perigo: #b3261e;
+    --cor-sucesso: #2e7d32;
+    --cor-destaque: #e5a33d;
+    --cor-destaque2: #b26a00;
+    --cor-fundo-pagina: #1a1a1a;
+    --cor-fundo-jogo: #f5f2ea;
+    --cor-texto: #222;
 }
 body {
     margin: 0;
-    background-color: var(--cor-fundo);
+    background-color: var(--cor-fundo-pagina);
     color: var(--cor-texto);
+    font-family: monospace;
 }
 main {
     display: flex;
@@ -19,7 +20,6 @@ main {
     align-items: center;
     justify-content: center;
     height: 100vh;
-    background-color: var(--cor-fundo2);
 }
 button{
     font: inherit;
@@ -27,16 +27,19 @@ button{
 
 /* Tela do jogo */
 pre{
-    font-family: monospace;
-    border: 1px solid var(--cor-fundo);
+    border: 1px solid var(--cor-fundo-jogo);
+    white-space: pre-line;
 }
 
 /* Gerais */
 .container{
+    padding: 16rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 100%;
+    background-color: var(--cor-fundo-jogo);
+    color: var(--cor-texto);
 }
 
 /* Status */
@@ -44,6 +47,7 @@ pre{
     display: flex;
     justify-content: space-between;
     width: 100%;
+    gap: 0.5rem;
 }
 .statusItem{
     display: flex;
@@ -56,7 +60,5 @@ pre{
     display: flex;
     justify-content: space-between;
     width: 100%;
-}
-.btnAcoes, .statusItem{
     gap: 0.5rem;
 }
