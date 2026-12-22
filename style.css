@@ -1,0 +1,43 @@
+/* Padrões */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+body {
+    margin: 0;
+}
+
+/* Status */
+.status {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.statusItem{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Botões */
+.botoes{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.btnAcoes, .statusItem{
+    padding: 10px;
+}
+
+/* Tela do jogo */
+pre{
+    font-family: monospace;
+}
