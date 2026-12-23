@@ -7,6 +7,10 @@ const sedeInicial = 20;
 const limiteFome = 20;
 const limiteSede = 30;
 
+// Danos para fome e sede
+const danoFome = 10;
+const danoSede = 20;
+
 // Valores de quanto cada ação afeta os atributos do jogador
 const beberAgua = 40;
 const comerComida = 30;
@@ -47,10 +51,14 @@ function tick() {
     jogador.sede = Math.max(jogador.sede, 0)
     sedePer.textContent = `${jogador.sede}%`;
 
-    if (jogador.fome <= limiteFome || jogador.sede <= limiteSede){
-        jogador.vida -= 10;
+    if (jogador.fome < limiteFome){
+        jogador.vida -= danoFome;
         jogador.vida = Math.max(jogador.vida, 0);
-        vidaPer.textContent = `${jogador.vida}%`;
+        atualizarTela();
+    }if (jogador.sede < limiteSede){
+        jogador.vida -= danoSede;
+        jogador.vida = Math.max(jogador.vida, 0);
+        atualizarTela();
     }
 
    if (jogador.vida <= 0) {
