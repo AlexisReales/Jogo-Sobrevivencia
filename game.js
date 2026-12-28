@@ -47,6 +47,22 @@ function atualizarTela() {
     sedePer.textContent = `${jogador.sede}%`;
 }
 
+
+function mostrarMensagens(texto, classe = '') {
+    const p = document.createElement('p');
+    p.textContent = texto;
+    if (classe) p.classList.add(classe);
+    limparMensagens();
+    document.getElementById('mensagens').appendChild(p);
+
+    if (historicoMensagens.length >= 5){
+        historicoMensagens.shift();
+    }
+
+    // Adiciona ao historico
+    historicoMensagens.push(texto);
+}
+
 // Intervalo de tempo para o tick (em milissegundos)
 const tickIntervalo = 1000;
 
@@ -64,38 +80,25 @@ function tick() {
     if (jogador.fome < limiteFome) {
         jogador.vida -= danoFome;
         jogador.vida = Math.max(jogador.vida, 0);
-        atualizarTela();
     } if (jogador.sede < limiteSede) {
         jogador.vida -= danoSede;
         jogador.vida = Math.max(jogador.vida, 0);
-        atualizarTela();
     }
 
     if (jogador.vida <= 0) {
         clearInterval(intervaloId);
+
+        mostrarMensagens(mensagens.morreu, 'txtPerigo');
 
         btnBeber.disabled = true;
         btnComer.disabled = true;
     }
 
     if (jogador.sede < limiteSede) {
-        const mensagemSede = document.createElement('p');
-        mensagemSede.textContent = mensagens.sede;
-        mensagemSede.classList.add('txtPerigo');
-        limparMensagens()
-        document.getElementById('mensagens').appendChild(mensagemSede)
-    } if (jogador.fome < limiteFome) {
-        const mensagemFome = document.createElement('p');
-        mensagemFome.textContent = mensagens.fome;
-        mensagemFome.classList.add('txtPerigo');
-        limparMensagens()
-        document.getElementById('mensagens').appendChild(mensagemFome)
-    } if (jogador.vida <= 0) {
-        const mensagemMorte = document.createElement('p');
-        mensagemMorte.textContent = mensagens.morreu;
-        mensagemMorte.classList.add('txtPerigo');
-        limparMensagens()
-        document.getElementById('mensagens').appendChild(mensagemMorte)
+        mostrarMensagens(mensagens.sede, 'txtPerigo');
+    }
+    if (jogador.fome < limiteFome) {
+        mostrarMensagens(mensagens.fome, 'txtPerigo');
     }
 
     atualizarTela();
@@ -119,11 +122,8 @@ btnBeber.addEventListener('click', () => {
     beber();
     atualizarTela();
 
-    if (jogador.sede == 100) {
-        const mensagemSaciado = document.createElement('p');
-        mensagemSaciado.textContent = mensagens.saciado;
-        limparMensagens()
-        document.getElementById('mensagens').appendChild(mensagemSaciado)
+    if (jogador.sede >= 100) {
+        mostrarMensagens(mensagens.saciado);
     }
 });
 
@@ -131,11 +131,8 @@ btnComer.addEventListener('click', () => {
     comer();
     atualizarTela();
 
-    if (jogador.fome == 100) {
-        const mensagemSaciado = document.createElement('p');
-        mensagemSaciado.textContent = mensagens.saciado;
-        limparMensagens()
-        document.getElementById('mensagens').appendChild(mensagemSaciado)
+    if (jogador.fome >= 100) {
+        mostrarMensagens(mensagens.saciado);
     }
 });
 
@@ -146,3 +143,29 @@ const intervaloId = setInterval(tick, tickIntervalo);
 function limparMensagens() {
     document.getElementById('mensagens').replaceChildren()
 }
+
+// Abertura do modal de histórico de mensagens
+const btnhistoricoMensagens = document.getElementById('btnhistoricoMensagens')
+const fecharHistorico = document.getElementById('fecharHistorico')
+const modalHistoricoMensagens = document.getElementById('modalHistoricoMensagens')
+
+btnhistoricoMensagens.addEventListener('click', () => {
+    const conteudo = document.getElementById('conteudoHistorico')
+    conteudo.replaceChildren();
+
+    historicoMensagens.forEach(msg => {
+        const p = document.createElement('p');
+        p.textContent = msg;
+        conteudo.appendChild(p);
+    })
+    
+    modalHistoricoMensagens.showModal();
+})
+
+// Fechamento do modal de histórico de mensagens
+fecharHistorico.addEventListener('click', () => {
+    modalHistoricoMensagens.close();
+})
+
+// Aparecer conteudo do histórico de mensagens
+const historicoMensagens = [];
